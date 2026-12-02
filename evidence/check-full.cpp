@@ -1,6 +1,7 @@
 #include <bit>
 #include <cstdint>
 #include <exception>
+#include <fstream>
 #include <iostream>
 #include <stdexcept>
 #include <string>
@@ -163,10 +164,91 @@ void verify(const Matrix& h, bool dense_control) {
     std::cout << '\n';
 }
 
+Matrix read_seed(int n) {
+    std::ifstream input("evidence/seed-" + std::to_string(n) + ".txt");
+    Matrix phase(n);
+    std::string row;
+    for (int i = 0; i < n; ++i) {
+        if (!(input >> row) || static_cast<int>(row.size()) != n) {
+            throw std::runtime_error("missing or truncated conference seed");
+        }
+        for (int j = 0; j < n; ++j) {
+            char k = row[j];
+            if (i == j ? k != '.' : (k < '0' || k > '3')) {
+                throw std::runtime_error("invalid seed phase");
+            }
+            phase(i, j) = i == j ? -1 : k - '0';
+        }
+    }
+    if (input >> row) throw std::runtime_error("extra seed data");
+    for (int i = 0; i < n; ++i) {
+        for (int j = 0; j < i; ++j) {
+            if (phase(i, j) != (phase(j, i) + 2) % 4) {
+                throw std::runtime_error("seed is not skew-symmetric");
+            }
+            int counts[4] = {};
+            for (int k = 0; k < n; ++k) {
+                if (k != i && k != j) ++counts[(4 + phase(i, k) - phase(j, k)) % 4];
+            }
+            if (counts[0] != counts[2] || counts[1] != counts[3]) {
+                throw std::runtime_error("seed Gram identity failed");
+            }
+        }
+    }
+    return phase;
+}
+
+Matrix read_block(std::istream& input, int m) {
+    Matrix block(m);
+    std::string row;
+    for (int i = 0; i < m; ++i) {
+        if (!(input >> row) || static_cast<int>(row.size()) != m) {
+            throw std::runtime_error("missing or truncated Paley block");
+        }
+        for (int j = 0; j < m; ++j) {
+            if (row[j] != '+' && row[j] != '-') throw std::runtime_error("invalid block entry");
+            block(i, j) = row[j] == '+' ? 1 : -1;
+        }
+    }
+    return block;
+}
+
+void verify_seed_order(std::istream& input, int n, int q) {
+    int field_size;
+    if (!(input >> field_size) || field_size != q) throw std::runtime_error("wrong field");
+    const Matrix phase = read_seed(n);
+    const int m = q + 1;
+    const Matrix a = read_block(input, m);
+    const Matrix s = read_block(input, m);
+    const Matrix t = read_block(input, m);
+    Matrix h(n * m);
+    for (int i = 0; i < n; ++i) {
+        for (int j = 0; j < n; ++j) {
+            const int k = phase(i, j);
+            const Matrix& block = k == -1 ? a : (k % 2 == 0 ? s : t);
+            const int sign = k >= 2 ? -1 : 1;
+            for (int r = 0; r < m; ++r) {
+                for (int c = 0; c < m; ++c) h(i*m+r, j*m+c) = sign * block(r, c);
+            }
+        }
+    }
+    verify(h, false);
+}
+
 int main() {
+
     try {
         verify(materialize(5, 3), true);
         verify(materialize(173, 19), false);
+        std::ifstream input("build/seed-blocks.txt");
+        verify_seed_order(input, 10, 243);
+        verify_seed_order(input, 10, 523);
+        verify_seed_order(input, 26, 211);
+        verify_seed_order(input, 46, 131);
+        verify_seed_order(input, 10, 691);
+        verify_seed_order(input, 46, 163);
+        std::string extra;
+        if (input >> extra) throw std::runtime_error("unexpected trailing block data");
     } catch (const std::exception& error) {
         std::cerr << "Full verification failed: " << error.what() << '\n';
         return 1;

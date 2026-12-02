@@ -13,6 +13,17 @@ Three separate, read-only AI reviews examined the assembled manuscript, the cite
 
 The final manuscript SHA-256 is `037baad674a3559b307993bf3ba8887aa0e5af5c9ab25c99ab406793bc7db983`. The reading copy is `eb2352ae79adfe7bca22d4cfc10a750dd0eb37cc8d1676942607e064f38edf60`. The [manifest](../MANIFEST.sha256) binds the checker sources, expected output, release records and paper to the same candidate.
 
-## Admission on December 2, 2026 (UTC)
+## Admission of v0.1.0 on December 2, 2026 (UTC)
 
-The public archive closes the candidate’s outstanding stewardship check. The Zenodo download matches the tagged GitHub zipball, and the public site entry links this repository and the version DOI. [Archive verification](../VERIFICATION.md#archive-verification) · [Public Work listing](https://jeff-kline.github.io/#project-two-field-skew-hadamard)
+The public archive closes the candidate’s outstanding stewardship check. The Zenodo download matches the tagged GitHub zipball, and the public site entry links this repository and the version DOI. [Archive verification](../VERIFICATION.md#archive-verification-for-version-010) · [Public Work listing](https://jeff-kline.github.io/#project-two-field-skew-hadamard)
+
+## Version 0.2.0 review, December 2
+
+The author approved the identical abstract and README opening. Three fresh AI contexts reviewed the proof, attribution, and computations. The numerical claim is relative to the twenty specified rows of the published Table 5.
+
+| Question | Evidence and disposition |
+| --- | --- |
+| Does the general implication hold and does the Paley input exist? | The proof examiner recorded its initial isolated result before reading the manuscript (SHA-256 ac2bec942d5e564ed0983d0a3b3a85a0d91ea0e1b30467f81fa929356912ca81). After reading the proof it confirmed the mixed-term cancellation, skew and sign conditions, determinant action, nesting, and the scope of the Pender comparison. |
+| Can the six products be reconstructed separately? | An alternative JavaScript implementation used independent finite-field arithmetic, dense block identities, and a 32-bit packed Gram check. All six orders passed every sign, skew and Gram check. Direct dense dot products agreed at seeded controls 40, 104 and 184. Across the six target matrices, 205,460,864 entries and 102,747,296 Gram entries on a triangle including the diagonal were tested. The repository supplies a PARI/GP and C++ replay. |
+| Where did the seeds come from? | An independent depth-first replay recovered the order-10 seed after 36,086 nodes. For orders 26 and 46, independently checking the stored Goethals–Seidel quadruples and reconstructing their phases reproduced the seed files exactly. A skew-preserving corruption of two phases failed the seed Gram check. A file with an extra row was also rejected. |
+| Which constructions deserve credit? | The attribution review confirmed the six new rows in Table 5 and checked all six half-orders against the 2025 census. It identified Hall's Lemmas 14.1.5 and 14.1.7 as explicit precedents for the skew product and block identities. The manuscript now credits both lemmas and cites Seberry's original Theorem 7. Earlier constructions at these orders remain possible. [Sources, checks and limits](PRIOR-ART.md) |

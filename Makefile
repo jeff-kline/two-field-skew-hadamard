@@ -12,8 +12,16 @@ verify:
 	diff -u evidence/expected.txt build/verification.txt
 	@cat build/verification.txt
 
-verify-full: build/check-full
-	./build/check-full
+verify-full: build/check-full build/seed-blocks.txt
+	./build/check-full > build/full-gram.txt
+	diff -u evidence/expected-full.txt build/full-gram.txt
+	@cat build/full-gram.txt
+	@echo 'Full Gram transcript MATCH'
+
+build/seed-blocks.txt: evidence/seed-blocks.gp evidence/paley.gp
+	@mkdir -p build
+	$(GP) -fq -s 256M evidence/seed-blocks.gp > $@.tmp
+	mv $@.tmp $@
 
 build/check-full: evidence/check-full.cpp
 	@mkdir -p build

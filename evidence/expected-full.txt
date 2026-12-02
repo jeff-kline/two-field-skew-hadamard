@@ -1,0 +1,8 @@
+Order 24: 576 sign and skew entries, 300 Gram entries (one triangle including the diagonal) PASS; dense reference agrees
+Order 3480: 12110400 sign and skew entries, 6056940 Gram entries (one triangle including the diagonal) PASS
+Order 2440: 5953600 sign and skew entries, 2978020 Gram entries (one triangle including the diagonal) PASS
+Order 5240: 27457600 sign and skew entries, 13731420 Gram entries (one triangle including the diagonal) PASS
+Order 5512: 30382144 sign and skew entries, 15193828 Gram entries (one triangle including the diagonal) PASS
+Order 6072: 36869184 sign and skew entries, 18437628 Gram entries (one triangle including the diagonal) PASS
+Order 6920: 47886400 sign and skew entries, 23946660 Gram entries (one triangle including the diagonal) PASS
+Order 7544: 56911936 sign and skew entries, 28459740 Gram entries (one triangle including the diagonal) PASS

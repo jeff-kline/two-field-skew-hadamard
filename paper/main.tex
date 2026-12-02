@@ -4,19 +4,19 @@
 \usepackage[hidelinks]{hyperref}
 \input{glyphtounicode}
 \pdfgentounicode=1
-\hypersetup{pdftitle={Skew Hadamard matrices of order (p+1)(q+1)},pdfauthor={Jeffery Kline}}
+\hypersetup{pdftitle={Real skew Hadamard matrices from quaternary conference matrices},pdfauthor={Jeffery Kline}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\F}{\mathbb F}
 \newcommand{\tr}{^{\mathsf T}}
 \newcommand{\norm}{\mathrm{N}}
-\title{Skew Hadamard matrices of order $(p+1)(q+1)$}
+\title{Real skew Hadamard matrices\\from quaternary conference matrices}
 \author{Jeffery Kline}
-\date{December 1, 2026\\[3pt]\small Version 0.1.0, \href{https://doi.org/10.5281/zenodo.24735229}{doi:10.5281/zenodo.24735229}}
+\date{December 2, 2026\\[3pt]\small Version 0.2.0, release candidate}
 \begin{document}
 \maketitle
 \begin{abstract}
-For fourteen odd integers $v$, Cati and Pasechnik list $16v$ as the smallest known order of the form $2^t v$ for a skew Hadamard matrix. We construct matrices of order $8v$ in all fourteen cases, beginning at order 3480. Two signed permutations of the rows of a Paley matrix supply the blocks for Pender's quartic array. For prime powers $p\equiv5\pmod{8}$ and $q\equiv3\pmod{4}$, this gives order $(p+1)(q+1)$. Successive extensions of the first field of any fixed odd degree $d\ge3$ give orders $(p^{d^j}+1)(q+1)$ for $j\ge0$, with each matrix a principal submatrix of the next.
+For twenty odd integers $v$, Cati and Pasechnik list $16v$ as the smallest known order of the form $2^t v$ for a skew Hadamard matrix. We construct real skew Hadamard matrices of order $8v$ in all twenty cases, beginning at order 2440. A skew-symmetric quaternary conference matrix of order $n$ gives a real skew Hadamard matrix of order $n(q+1)$ for every prime power $q\equiv3\pmod4$. Quartic characters give fourteen of the twenty orders. Three explicit conference matrices of orders 10, 26 and 46 give the other six.
 \end{abstract}
 
 \section{Skew Hadamard orders below 10,000}
@@ -24,12 +24,17 @@ For fourteen odd integers $v$, Cati and Pasechnik list $16v$ as the smallest kno
 A skew Hadamard matrix of order $N$ is a sign matrix $H$ satisfying
 $HH\tr=NI$ and $H+H\tr=2I$. Cati and Pasechnik~\cite[Table~5]{CP}
 list the least exponent $t$ for which a skew Hadamard matrix of order
-$2^tv$ was known, for odd $v\le999$. For example, the entry $435(4)$
-gives order $6960$. Taking fields of sizes $173$ and $19$ in
-Theorem~\ref{th:product} gives order $174\cdot20=3480$ for the same odd part.
-Table~\ref{tab:orders} gives seventeen instances with $t\le3$.
-For the fourteen unmarked orders, the earlier table gives $t=4$.
-Whether the order $4v$ also occurs is a separate existence question.
+$2^tv$ was known, for odd $v\le999$. Their entry $305(4)$ gives order
+$16\cdot305=4880$. A conference matrix of order 10 and the Paley matrix
+over the field of $243=3^5$ elements give order $10(243+1)=2440$.
+Here the four phases $1,i,-1,-i$ select real sign blocks. All entries of
+the resulting matrix are $1$ or $-1$.
+
+The first version of this paper~\cite{previous} gave fourteen improvements
+over Table~5 using quartic characters. Table~\ref{tab:seeds} gives six
+additional improvements using three explicit conference matrices.
+In all twenty cases the construction lowers the recorded exponent from four
+to three. Existence at $4v$ is a separate question.
 
 \begin{table}[h]
 \centering
@@ -58,7 +63,58 @@ Williamson's product~\cite[Theorem~9]{CP} gives classical examples at $16v$
 for the three starred odd parts: $76\cdot244$, $692\cdot28$ and $140\cdot140$,
 respectively.
 
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrr@{\qquad\qquad}rrrr}
+\toprule
+$8v$ & $v$ & $n$ & $q$ & $8v$ & $v$ & $n$ & $q$\\
+\midrule
+2440&305&10&243 &6072&759&46&131\\
+5240&655&10&523 &6920&865&10&691\\
+5512&689&26&211 &7544&943&46&163\\
+\bottomrule
+\end{tabular}
+\caption{Six additional orders $8v=n(q+1)$. Each odd part has exponent four in Cati and Pasechnik's Table~5.}
+\label{tab:seeds}
+\end{table}
+
 \section{The construction}
+
+A skew-symmetric quaternary conference matrix of order $n$ has zero diagonal,
+off-diagonal entries in $\{1,i,-1,-i\}$, and satisfies $U\tr=-U$ and
+$UU^*=(n-1)I$, where $U^*$ is the conjugate transpose.
+
+\begin{theorem}\label{th:general}
+Let $B,D$ be the real and imaginary parts of a skew-symmetric quaternary conference matrix $U$ of order $n$.
+Let $A$ be a real skew Hadamard matrix of order $m$, and let $S,T$ be
+symmetric Hadamard matrices of that order satisfying
+\[
+ AS\tr=SA\tr,\qquad AT\tr=TA\tr,\qquad ST\tr=-TS\tr.
+\]
+Then $I_n\otimes A+B\otimes S+D\otimes T$ is a real skew Hadamard matrix of order $nm$.
+For every prime power $q\equiv3\pmod4$, such blocks exist with $m=q+1$.
+\end{theorem}
+\begin{proof}
+The supports of $I_n,B,D$ partition the block positions, so every entry of
+the product array $H$ is a sign. Skew symmetry of $B,D$ and symmetry of
+$S,T$ give $H+H\tr=2I$. The real and imaginary parts of $UU^*$ give
+$BB\tr+DD\tr=(n-1)I$ and $BD\tr=DB\tr$. In $HH\tr$ the cross terms
+involving $A$ vanish by the first two block identities. The remaining
+cross terms sum to $BD\tr\otimes(ST\tr+TS\tr)=0$. The diagonal terms
+give $m(I+BB\tr+DD\tr)\otimes I_m=nmI$.
+
+For $m=q+1$ take $A, R, C$ from the projective-line construction below,
+and set $S=RA$, $T=CRA$. There we show that $S,T$ are symmetric and
+that $R,CR$ are symmetric involutions. Thus $AS\tr=SA\tr=mR$ and
+$AT\tr=TA\tr=mCR$. Finally $ST\tr=-mC$ and $TS\tr=mC$.
+\end{proof}
+
+The three seeds in Table~\ref{tab:seeds} are supplied entry by entry with
+the paper. The order-10 seed came from a depth-first search. The seeds of
+orders 26 and 46 were obtained by enumerating Goethals--Seidel quadruples
+of circulants of orders 13 and 23, respectively, with two skew-type blocks.
+Their conference identities can be checked directly from the entries.
+Fixing any one seed and varying $q$ gives an infinite family.
 
 \begin{theorem}\label{th:product}
 Let $p$ and $q$ be prime powers with $p\equiv5\pmod8$ and $q\equiv3\pmod4$.
@@ -129,7 +185,6 @@ indices $K\cup\{\infty\}$ in~\eqref{eq:matrix} recovers the original matrix.
 Iteration gives the inclusions.
 \end{proof}
 
-\newpage
 \section{Comparison with earlier constructions}
 
 The character matrix $U$ belongs to the complex conference construction
@@ -140,9 +195,16 @@ in the off-diagonal blocks of a digraph construction. Their blocks involve
 a singular matrix, and the diagonal blocks are zero. The cancellation
 of exponent differences is common to both arguments.
 
+Hall~\cite[Lemmas 14.1.5 and 14.1.7]{Hall} gives a skew product with a
+real skew conference matrix and constructs three Hadamard blocks with the
+three cross-product identities of Theorem~\ref{th:general}, up to a relabeling.
+His three-block lemma specifies the cross-products. The Paley choices above
+also give the transpose symmetries needed for a skew output with a
+quaternary conference matrix.
+
 The classical product in Pender's Proposition~4.4, credited there in
 Sec.~4.4 to Hall's \emph{Combinatorial Theory}, gives ordinary Hadamard
-matrices of these orders using inner order $q+1$.
+matrices of the two-field orders in Table~\ref{tab:orders} using inner order $q+1$.
 Pender's quartic array~\cite[Sec.~6.1]{Pender} has diagonal block $\alpha$
 and off-diagonal blocks $g^k\beta$. In~\eqref{eq:matrix} these are
 $\alpha=A$, $\beta=RA$ and $g=C$. The four phases of $U$ select the four
@@ -167,29 +229,47 @@ none meets this hypothesis. Reordering or signing the representatives
 conjugates all four blocks by the same signed permutation. Thus order
 $3480=174\cdot20$ uses Pender's array with Paley blocks satisfying the
 whole-block identities. Other inputs to Theorem~6.1 may reach the same order.
-For the fourteen unmarked orders the verifier excludes the dimension-one
+For the fourteen unmarked orders of Table~\ref{tab:orders} the verifier excludes the dimension-one
 case of Proposition~6.3(iv) with exterior field size $5$ modulo $8$.
-Historical priority for this Paley
-specialization remains open.
+Historical priority for this Paley specialization and for the extension
+to arbitrary quaternary seeds remains open. Seberry's construction
+\cite[Theorem~7]{Seberry} uses an orthogonal design of order $ab$ and type
+$(1,a,ab-a-1)$ and amicable designs of order $b$ to obtain skew order
+$ab(b-1)$. Theorem~\ref{th:general} instead takes a specified conference
+matrix of order $n$ and permits every prime power $q\equiv3\pmod4$
+in the second factor. The numerical comparison here is with the entries of Table~5.
 
 \paragraph{Reproducibility.}
 The PARI/GP verifier checks all seventeen field pairs, the half-block comparison
-and the principal inclusion of order 24 in order 504. A separate verifier builds
-order 3480 and checks every entry and every pair of rows.
+and the principal inclusion of order 24 in order 504. The C++ verifier checks
+the three conference matrices and uses the Paley blocks to build every matrix
+in Table~\ref{tab:seeds}. It checks every sign, the skew identity entry by entry,
+and the inner product of every pair of rows. It also repeats the full checks at
+orders 24 and 3480.
 
 \paragraph{Role of AI.}
-AI assisted the derivations, computation, literature review and writing under
-the author's direction. Separate AI sessions examined the underlying proofs
-and certificates. Independent human expert review remains outstanding.
+AI assisted the derivations, the computer verification, the literature
+search and the exposition under the author's direction. Process-separated
+AI reviews checked the proofs and certificates. Independent human expert
+review remains outstanding. The release repository records the sources,
+the reviews and their dispositions.
 
 \small\raggedright
 \begin{thebibliography}{9}
+\bibitem{previous} J.~Kline, \emph{Skew Hadamard matrices of order
+$(p+1)(q+1)$}, version 0.1.0 (2026),
+\href{https://doi.org/10.5281/zenodo.24735229}{doi:10.5281/zenodo.24735229}.
 \bibitem{CP} M.~Cati and D.~V.~Pasechnik, \emph{A database of constructions
 of Hadamard matrices}, \href{https://arxiv.org/abs/2411.18897v2}{arXiv:2411.18897v2}
 (2025), Table~5.
 \bibitem{ET} B.~Et-Taoui, \emph{A note on complex conference matrices},
 Finite Fields and Their Applications \textbf{91} (2023),
 \href{https://doi.org/10.1016/j.ffa.2023.102251}{article 102251}.
+\bibitem{Hall} M.~Hall, Jr., \emph{Combinatorial Theory}, 2nd ed.,
+Wiley (1986), pp.~246--250, \href{https://doi.org/10.1002/9781118032862}{doi:10.1002/9781118032862}.
+\bibitem{Seberry} J.~Seberry, \emph{On skew Hadamard matrices},
+Ars Combinatoria \textbf{6} (1978), 255--276, Theorem~7,
+\href{https://ro.uow.edu.au/infopapers/988}{original paper}.
 \bibitem{IK} Y.~J.~Ionin and H.~Kharaghani,
 \href{https://doi.org/10.1016/S0097-3165(02)00015-8}{\emph{Doubly regular
 digraphs and symmetric designs}}, J.~Combinatorial Theory Ser.~A
