@@ -1,5 +1,11 @@
 # Skew Hadamard matrices of order $(p+1)(q+1)$
 
+Jeffery Kline
+
+**Status: version 0.1.0 admitted December 2, 2026 (UTC).** [Tag v0.1.0](https://github.com/jeff-kline/two-field-skew-hadamard/tree/v0.1.0) · [Version DOI](https://doi.org/10.5281/zenodo.24735229) · [All versions](https://doi.org/10.5281/zenodo.24735228) · [Release record](ADMISSION.md)
+
+Admission records the checks completed under Kline's [research standard](https://jeff-kline.github.io/posts/research-program/index.html). Independent expert peer review remains outstanding. [Paper](paper/main.pdf) · [TeX source](paper/main.tex)
+
 For fourteen odd integers $v$, Cati and Pasechnik list $16v$ as the smallest known order of the form $2^t v$ for a skew Hadamard matrix. We construct matrices of order $8v$ in all fourteen cases, beginning at order 3480. Two signed permutations of the rows of a Paley matrix supply the blocks for Pender's quartic array. For prime powers $p\equiv5\pmod{8}$ and $q\equiv3\pmod{4}$, this gives order $(p+1)(q+1)$. Successive extensions of the first field of any fixed odd degree $d\ge3$ give orders $(p^{d^j}+1)(q+1)$ for $j\ge0$, with each matrix a principal submatrix of the next.
 
 ## What is new
@@ -12,8 +18,6 @@ Pender's array places a matrix $\alpha$ on its diagonal and rotations of a secon
 
 Run `make verify` with PARI/GP to check the finite-field identities and the comparison with Pender. Run `make verify-full` with a C++20 compiler to construct order 3480 and check the entire Gram matrix. Run `make paper` with pdfLaTeX to rebuild the paper. [Verification details](VERIFICATION.md)
 
-**Status.** Local release candidate for version 0.1.0. Public release and permanent archival citation are pending. [Release record](ADMISSION.md)
-
-Jeffery Kline directed the work and used AI in deriving, checking and writing it. Separate AI sessions audited the manuscript. Independent human expert review remains open. [Audit ledger](audit/LEDGER.md)
+Jeffery Kline directed the work and used AI in deriving, checking and writing it. Separate AI sessions audited the manuscript. [Audit ledger](audit/LEDGER.md)
 
 The paper and code are available under GPL-3.0-only. [License](LICENSE) · [Citation metadata](CITATION.cff) · [Corrections and versions](CORRECTIONS.md)

@@ -12,3 +12,7 @@ Three separate, read-only AI reviews examined the assembled manuscript, the cite
 | Does the public archive establish a permanent citation? | PARTIAL. Candidate checks are local. Public release, archive verification and DOI remain outstanding. [Release record](../ADMISSION.md) |
 
 The final manuscript SHA-256 is `037baad674a3559b307993bf3ba8887aa0e5af5c9ab25c99ab406793bc7db983`. The reading copy is `eb2352ae79adfe7bca22d4cfc10a750dd0eb37cc8d1676942607e064f38edf60`. The [manifest](../MANIFEST.sha256) binds the checker sources, expected output, release records and paper to the same candidate.
+
+## Admission on December 2, 2026 (UTC)
+
+The public archive closes the candidate’s outstanding stewardship check. The Zenodo download matches the tagged GitHub zipball, and the public site entry links this repository and the version DOI. [Archive verification](../VERIFICATION.md#archive-verification) · [Public Work listing](https://jeff-kline.github.io/#project-two-field-skew-hadamard)

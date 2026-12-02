@@ -5,3 +5,5 @@ For an arithmetic correction, identify the order, the two field sizes and the fa
 The December 1, 2026 author-review draft incorporates the fourteen field pairs recovered by the research review and gives the comparison with Pender in §4. [Review record](audit/RESEARCH-REVIEW.md)
 
 After publication, report a correction through the repository issue tracker and give the affected version. Confirmed prior art warrants a dated change to attribution. For a proof error the author will identify the affected theorem and orders, publish a correction or withdrawal and link it to the original record. Each replacement version will identify the version it supersedes. Earlier tags and archived files retain their original contents.
+
+On December 2, 2026 (UTC), version 0.1.0 was admitted after verification of the Zenodo archive and public work listing. The living paper and citation metadata now give the version DOI. [Archived release](https://doi.org/10.5281/zenodo.24735229) · [Release record](ADMISSION.md)

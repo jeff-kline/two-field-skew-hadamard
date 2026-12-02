@@ -3,6 +3,12 @@ message: "Please cite the paper and identify the version used."
 title: "Skew Hadamard matrices of order (p+1)(q+1)"
 type: software
 version: "0.1.0"
+date-released: 2026-12-02
+doi: "10.5281/zenodo.24735229"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24735228"
+    description: "All versions of this work"
 repository-code: "https://github.com/jeff-kline/two-field-skew-hadamard"
 authors:
   - family-names: Kline
