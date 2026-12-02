@@ -2,7 +2,9 @@
 
 Jeffery Kline
 
-**Version 0.2.0, release candidate.** [Previous release, v0.1.0](https://doi.org/10.5281/zenodo.24735229) · [Paper](paper/main.pdf) · [TeX source](paper/main.tex)
+**Status: version 0.2.0 admitted December 2, 2026 (UTC).** [Tag v0.2.0](https://github.com/jeff-kline/two-field-skew-hadamard/tree/v0.2.0) · [Version DOI](https://doi.org/10.5281/zenodo.24750060) · [All versions](https://doi.org/10.5281/zenodo.24735228) · [Release record](ADMISSION.md)
+
+Admission records the checks completed under Kline’s [research standard](https://jeff-kline.github.io/posts/research-program/index.html). Independent expert peer review remains outstanding. [Paper](paper/main.pdf) · [TeX source](paper/main.tex) · [Previous release](https://doi.org/10.5281/zenodo.24735229)
 
 For twenty odd integers $v$, Cati and Pasechnik list $16v$ as the smallest known order of the form $2^t v$ for a skew Hadamard matrix. We construct real skew Hadamard matrices of order $8v$ in all twenty cases, beginning at order 2440. A skew-symmetric quaternary conference matrix of order $n$ gives a real skew Hadamard matrix of order $n(q+1)$ for every prime power $q\equiv3\pmod4$. Quartic characters give fourteen of the twenty orders. Three explicit conference matrices of orders 10, 26 and 46 give the other six.
 
@@ -20,6 +22,6 @@ Hall gave three Hadamard blocks with the required cross-product identities. The 
 
 Run `make verify` with PARI/GP to check the finite-field identities and the comparison with Pender. Run `make verify-full` with PARI/GP and a C++20 compiler to check the three seed certificates, construct all six additional real matrices, and verify each entire Gram matrix. The same command also checks orders 24 and 3480. Run `make paper` with pdfLaTeX to rebuild the paper. [Verification details](VERIFICATION.md)
 
-Jeffery Kline directed the work and used AI in deriving, checking and writing it. Separate AI sessions checked the construction, the seed certificates and the source comparison. Independent human expert review remains outstanding. [Audit ledger](audit/LEDGER.md)
+Jeffery Kline directed the work and used AI in deriving, checking and writing it. Separate AI sessions checked the construction, the seed certificates and the source comparison. [Audit ledger](audit/LEDGER.md)
 
 The paper and code are available under GPL-3.0-only. [License](LICENSE) · [Citation metadata](CITATION.cff) · [Corrections and versions](CORRECTIONS.md)

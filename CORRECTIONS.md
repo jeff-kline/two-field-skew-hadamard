@@ -9,3 +9,5 @@ After publication, report a correction through the repository issue tracker and 
 On December 2, 2026 (UTC), version 0.1.0 was admitted after verification of the Zenodo archive and public work listing. The living paper and citation metadata now give the version DOI. [Archived release](https://doi.org/10.5281/zenodo.24735229) · [Release record](ADMISSION.md)
 
 Version 0.2.0 extends the first construction to explicit quaternary conference matrices and adds six Table 5 comparisons. Its full checker verifies every sign, the skew identity and every row pair for all six matrices.
+
+Version 0.2.0 was admitted December 2, 2026 (UTC). The living paper and citation metadata identify its verified [version DOI](https://doi.org/10.5281/zenodo.24750060).

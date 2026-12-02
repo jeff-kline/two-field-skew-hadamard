@@ -26,6 +26,12 @@ The December 1 release audit used GNU Make 3.81, PARI/GP 2.17.4, Apple clang 21.
 
 The release manifest gives SHA-256 digests for the paper, both checkers and the other files. Run `shasum -a 256 -c MANIFEST.sha256` in an extracted candidate to verify them. [Manifest](MANIFEST.sha256)
 
+## Archive verification for version 0.2.0
+
+Zenodo identifies Jeffery Kline, v0.2.0, the December 2, 2026 publication date, software resource type, GPL-3.0 license and tagged GitHub repository. The version DOI resolves to the public record. The Zenodo ZIP matched two downloads of the GitHub tag archive byte for byte. Its size is 250,337 bytes, its SHA-256 is 46f6867b26a325166a3e1bc5454006f615bb019ce73e55f265b4ce2fb9a0b4d8 and its provider MD5 is bb53e5d39bba3b603ddc0f0c13adf2fe. All 23 manifest entries verified. Two local git archive builds separately reproduced SHA-256 71da88f46e165a19714f1d690c2de1d5b350595ab17875f4f8ffed632f3157ea. [Zenodo record](https://doi.org/10.5281/zenodo.24750060)
+
+The living PDF includes the version DOI in the title block. Its SHA-256 is 1eafd54f124736d79e0c63f52a7180fd3c8093e226e5320fd0d36bef856646e3. The hash of the tagged PDF appears in the candidate replay above.
+
 ## Archive verification for version 0.1.0
 
 Zenodo’s [version record](https://doi.org/10.5281/zenodo.24735229) identifies Jeffery Kline, version v0.1.0, GPL-3.0-only, publication date December 2, 2026 (UTC), and the tagged repository. The archived file `jeff-kline/two-field-skew-hadamard-v0.1.0.zip` matched two downloads of GitHub’s tag zipball byte for byte. It is 248,302 bytes, with SHA-256 `c1b45c5107e4454dae82d01cf923293d98d39911225c621c8e423b094308e7a6` and provider MD5 `1131652bc90cbb140effae8d536310d7`. All 17 files in the archived manifest verified. Two local Git archive builds separately reproduced SHA-256 `1e20ee5b9bcbf0805d947871bc780df8b7634db1e7bc6ab61f1a8e1557b65dd6`.
