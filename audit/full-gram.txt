@@ -1,0 +1,14 @@
+(q1,q)=(173,19) a=2 order=3480=2^3*435  skew(+-1, G+G^T=2I): True  GG^T=order*I: True  1.6s
+(q1,q)=(181,19) a=2 order=3640=2^3*455  skew(+-1, G+G^T=2I): True  GG^T=order*I: True  1.8s
+(q1,q)=(61,67) a=2 order=4216=2^3*527  skew(+-1, G+G^T=2I): True  GG^T=order*I: True  2.7s
+(q1,q)=(13,331) a=2 order=4648=2^3*581  skew(+-1, G+G^T=2I): True  GG^T=order*I: True  11.0s
+(q1,q)=(109,43) a=2 order=4840=2^3*605  skew(+-1, G+G^T=2I): True  GG^T=order*I: True  4.1s
+(q1,q)=(37,131) a=2 order=5016=2^3*627  skew(+-1, G+G^T=2I): True  GG^T=order*I: True  4.5s
+(q1,q)=(181,27) a=2 order=5096=2^3*637  skew(+-1, G+G^T=2I): True  GG^T=order*I: True  4.8s
+(q1,q)=(277,19) a=2 order=5560=2^3*695  skew(+-1, G+G^T=2I): True  GG^T=order*I: True  6.0s
+(q1,q)=(37,163) a=2 order=6232=2^3*779  skew(+-1, G+G^T=2I): True  GG^T=order*I: True  8.6s
+(q1,q)=(157,43) a=2 order=6952=2^3*869  skew(+-1, G+G^T=2I): True  GG^T=order*I: True  12.0s
+(q1,q)=(13,523) a=2 order=7336=2^3*917  skew(+-1, G+G^T=2I): True  GG^T=order*I: True  19.4s
+(q1,q)=(13,547) a=2 order=7672=2^3*959  skew(+-1, G+G^T=2I): True  GG^T=order*I: True  21.9s
+(q1,q)=(277,27) a=2 order=7784=2^3*973  skew(+-1, G+G^T=2I): True  GG^T=order*I: True  15.8s
+(q1,q)=(397,19) a=2 order=7960=2^3*995  skew(+-1, G+G^T=2I): True  GG^T=order*I: True  16.9s

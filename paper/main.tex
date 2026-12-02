@@ -1,0 +1,205 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=1in,vmargin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\hypersetup{pdftitle={Skew Hadamard matrices of order (p+1)(q+1)},pdfauthor={Jeffery Kline}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\norm}{\mathrm{N}}
+\title{Skew Hadamard matrices of order $(p+1)(q+1)$}
+\author{Jeffery Kline}
+\date{December 1, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For fourteen odd integers $v$, Cati and Pasechnik list $16v$ as the smallest known order of the form $2^t v$ for a skew Hadamard matrix. We construct matrices of order $8v$ in all fourteen cases, beginning at order 3480. Two signed permutations of the rows of a Paley matrix supply the blocks for Pender's quartic array. For prime powers $p\equiv5\pmod{8}$ and $q\equiv3\pmod{4}$, this gives order $(p+1)(q+1)$. Successive extensions of the first field of any fixed odd degree $d\ge3$ give orders $(p^{d^j}+1)(q+1)$ for $j\ge0$, with each matrix a principal submatrix of the next.
+\end{abstract}
+
+\section{Skew Hadamard orders below 10,000}
+
+A skew Hadamard matrix of order $N$ is a sign matrix $H$ satisfying
+$HH\tr=NI$ and $H+H\tr=2I$. Cati and Pasechnik~\cite[Table~5]{CP}
+list the least exponent $t$ for which a skew Hadamard matrix of order
+$2^tv$ was known, for odd $v\le999$. For example, the entry $435(4)$
+gives order $6960$. Taking fields of sizes $173$ and $19$ in
+Theorem~\ref{th:product} gives order $174\cdot20=3480$ for the same odd part.
+Table~\ref{tab:orders} gives seventeen instances with $t\le3$.
+For the fourteen unmarked orders, the earlier table gives $t=4$.
+Whether the order $4v$ also occurs is a separate existence question.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{rrrr@{\qquad\qquad}rrrr}
+\toprule
+$8v$ & $v$ & $p$ & $q$ & $8v$ & $v$ & $p$ & $q$\\
+\midrule
+3480&435&173&19 &6952&869&157&43\\
+3640&455&181&19 &7336&917&13&523\\
+4216&527&61&67  &7672&959&13&547\\
+4648&581&13&331 &7784&973&277&27\\
+4840&605&109&43 &7960&995&397&19\\
+5016&627&37&131 &$9272^{*}$&1159&37&243\\
+5096&637&181&27 &$9688^{*}$&1211&13&691\\
+5560&695&277&19 &$9800^{*}$&1225&349&27\\
+6232&779&37&163 &&&&\\
+\bottomrule
+\end{tabular}
+\caption{Field sizes giving $8v=(p+1)(q+1)$. An asterisk marks an order whose
+odd part $v$ exceeds the cutoff of 999 in Cati and Pasechnik's Table~5.
+The best earlier exponents for those three odd parts remain undetermined here.}
+\label{tab:orders}
+\end{table}
+
+Williamson's product~\cite[Theorem~9]{CP} gives classical examples at $16v$
+for the three starred odd parts: $76\cdot244$, $692\cdot28$ and $140\cdot140$,
+respectively.
+
+\section{The construction}
+
+\begin{theorem}\label{th:product}
+Let $p$ and $q$ be prime powers with $p\equiv5\pmod8$ and $q\equiv3\pmod4$.
+There is a real skew Hadamard matrix of order $(p+1)(q+1)$.
+\end{theorem}
+\begin{proof}
+Choose a character $\chi$ of order four on $\F_p^\times$ and set $\chi(0)=0$.
+Index $U$ by $\F_p\cup\{\infty\}$. Set $U_{xy}=\chi(x-y)$ on finite points,
+$U_{\infty y}=1$, $U_{x\infty}=-1$ for finite $x,y$, and $U_{\infty\infty}=0$.
+Since $(p-1)/4$ is odd, $\chi(-1)=-1$ and $U\tr=-U$.
+For distinct finite $x,y$, the map $z\mapsto(x-z)/(y-z)$ runs over
+$\F_p\setminus\{1\}$ as $z$ runs over $\F_p\setminus\{y\}$.
+Thus the correlation of the finite parts of the rows is $-1$, and their
+border entries contribute $1$. A nontrivial character sums to zero, so
+the border row is orthogonal to all finite rows. Every squared row norm is $p$.
+Writing $U=B+iD$ gives real skew-symmetric matrices with disjoint supports
+covering the off-diagonal and
+\begin{equation}
+ BB\tr+DD\tr=pI,\qquad BD\tr=DB\tr. \label{eq:outer}
+\end{equation}
+
+On the projective line over $\F_q$, take representatives $v_x=(x,1)\tr$
+and $v_\infty=(1,0)\tr$. Let $\eta$ be the quadratic character, with
+$\eta(0)=0$, and set $N_{xy}=\eta(\det[v_x,v_y])$. As $\eta(-1)=-1$,
+$N\tr=-N$. On finite points the determinant is $x-y$ and the border is
+as above. The same correlation calculation gives $NN\tr=qI$. Hence
+$A=I+N$ is a skew Hadamard matrix~\cite{Paley}.
+
+For $g\in\mathrm{GL}_2(\F_q)$, write $gv_x=\lambda_x v_{gx}$ and define
+$\rho(g)e_x=\eta(\lambda_x)e_{gx}$. Multiplication of the scalars under
+composition makes $\rho$ a representation by signed permutation matrices.
+Taking determinants shows
+$\rho(g)N\rho(g)\tr=\eta(\det g)N$. Put
+\[
+ C=\rho\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+ R=\rho\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+Then $C^2=\rho(-I)=-I$, $R^2=I$, and $RCR=C^{-1}$. The matrices $R$
+and $CR$ are symmetric involutions. Each conjugates $N$ to $-N$, so
+both $RA$ and $CRA$ are symmetric.
+
+Let $W=B\otimes R+D\otimes CR$. It is skew-symmetric. In $WW\tr$ the
+two mixed terms cancel by~\eqref{eq:outer}, since $R(CR)\tr=-C$ and
+$(CR)R\tr=C$. Hence $WW\tr=pI$. Now set
+\begin{equation}
+ H=(I+W)(I\otimes A)=I\otimes A+B\otimes RA+D\otimes CRA. \label{eq:matrix}
+\end{equation}
+The supports in the outer factor partition all positions, and every
+selected block has sign entries. Opposite off-diagonal blocks are negatives
+of one another's transposes. The diagonal blocks are $A$, so $H+H\tr=2I$.
+Finally $HH\tr=(q+1)(I+W)(I-W)=(q+1)(p+1)I$.
+\end{proof}
+
+\section{A nested family}
+
+\begin{corollary}
+For each pair $(p,q)$ in Theorem~\ref{th:product} and each odd $d\ge3$
+one can choose skew Hadamard matrices of orders $(p^{d^j}+1)(q+1)$, $j\ge0$, so that
+each is a principal submatrix of its successor.
+\end{corollary}
+\begin{proof}
+Fix $A,C,R$. For an extension $L/K$ of odd degree $d$, choose $b$ with
+$bd\equiv1\pmod4$. The norm onto $K^\times$ is surjective, so
+$\chi_L=(\chi_K\circ\norm_{L/K})^b$ has order four. Its restriction to
+$K^\times$ is $\chi_K^{bd}=\chi_K$, and both characters vanish at zero.
+Since $|K|^d\equiv5\pmod8$, the theorem applies again. Keeping the block
+indices $K\cup\{\infty\}$ in~\eqref{eq:matrix} recovers the original matrix.
+Iteration gives the inclusions.
+\end{proof}
+
+\newpage
+\section{Comparison with earlier constructions}
+
+The character matrix $U$ belongs to the complex conference construction
+of Et-Taoui~\cite{ET}. Skew balanced generalized weighing matrices over
+cyclic groups also supply this exterior array at the required parameters
+\cite{IK}. Kharaghani and Suda~\cite[Sec.~3]{KS} use reflected group elements
+in the off-diagonal blocks of a digraph construction. Their blocks involve
+a singular matrix, and the diagonal blocks are zero. The cancellation
+of exponent differences is common to both arguments.
+
+The classical product in Pender's Proposition~4.4, credited there in
+Sec.~4.4 to Hall's \emph{Combinatorial Theory}, gives ordinary Hadamard
+matrices of these orders using inner order $q+1$.
+Pender's quartic array~\cite[Sec.~6.1]{Pender} has diagonal block $\alpha$
+and off-diagonal blocks $g^k\beta$. In~\eqref{eq:matrix} these are
+$\alpha=A$, $\beta=RA$ and $g=C$. The four phases of $U$ select the four
+powers. The identities used in Pender's Gram calculation hold directly:
+$\beta\beta\tr=(q+1)I$ and $\alpha\beta\tr=\beta\alpha\tr=(q+1)R$,
+with $CR=RC\tr$. In particular $\beta$ and $C\beta$ are anti-amicable:
+$\beta(C\beta)\tr=-(q+1)C$ and $(C\beta)\beta\tr=(q+1)C$.
+
+Pender's Theorem~6.1 assumes pairwise amicability of four \emph{half-size}
+blocks. To see which four, choose one coordinate vector $e_i$ from each
+pair exchanged by $C$ and follow these vectors by $-Ce_i$. In this basis
+$C=\left[\begin{smallmatrix}0&I\\-I&0\end{smallmatrix}\right]$.
+Since $A$ commutes with $C$ and $RA$ anticommutes with it, their forms are
+\[
+ \alpha=\begin{bmatrix}U_0&V\\-V&U_0\end{bmatrix},\qquad
+ \beta=\begin{bmatrix}X&Y\\Y&-X\end{bmatrix}.
+\]
+The two diagonal Gram identities give Pender's weighted suitability condition.
+His additional hypothesis requires $ST\tr=TS\tr$ for every pair among
+$U_0,V,X,Y$. At $q=19$, the verifier tests all $2^{10}$ choices of representatives;
+none meets this hypothesis. Reordering or signing the representatives
+conjugates all four blocks by the same signed permutation. Thus order
+$3480=174\cdot20$ uses Pender's array with Paley blocks satisfying the
+whole-block identities. Other inputs to Theorem~6.1 may reach the same order.
+For the fourteen unmarked orders the verifier excludes the dimension-one
+case of Proposition~6.3(iv) with exterior field size $5$ modulo $8$.
+Historical priority for this Paley
+specialization remains open.
+
+\paragraph{Reproducibility.}
+The PARI/GP verifier checks all seventeen field pairs, the half-block comparison
+and the principal inclusion of order 24 in order 504. A separate verifier builds
+order 3480 and checks every entry and every pair of rows.
+
+\paragraph{Role of AI.}
+AI assisted the derivations, computation, literature review and writing under
+the author's direction. Separate AI sessions examined the underlying proofs
+and certificates. Independent human expert review remains outstanding.
+
+\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{CP} M.~Cati and D.~V.~Pasechnik, \emph{A database of constructions
+of Hadamard matrices}, \href{https://arxiv.org/abs/2411.18897v2}{arXiv:2411.18897v2}
+(2025), Table~5.
+\bibitem{ET} B.~Et-Taoui, \emph{A note on complex conference matrices},
+Finite Fields and Their Applications \textbf{91} (2023),
+\href{https://doi.org/10.1016/j.ffa.2023.102251}{article 102251}.
+\bibitem{IK} Y.~J.~Ionin and H.~Kharaghani,
+\href{https://doi.org/10.1016/S0097-3165(02)00015-8}{\emph{Doubly regular
+digraphs and symmetric designs}}, J.~Combinatorial Theory Ser.~A
+\textbf{101} (2003), 35--48.
+\bibitem{KS} H.~Kharaghani and S.~Suda, \emph{Divisible design digraphs and
+association schemes}, \href{https://arxiv.org/abs/2004.00510v2}{arXiv:2004.00510v2}
+(2020), Sec.~3.
+\bibitem{Paley} R.~E.~A.~C.~Paley, \emph{On orthogonal matrices},
+J.~Math.\ Phys.\ \textbf{12} (1933), 311--320.
+\bibitem{Pender} T.~Pender, \emph{Balanced Group Matrices: Theory and
+Applications}, \href{https://www.ulethbridge.ca/sites/default/files/2020/12/pender_thesis.pdf}{University of Lethbridge} (2020), Sec.~6.1.
+\end{thebibliography}
+\end{document}

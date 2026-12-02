@@ -1,0 +1,21 @@
+3480  p=173  q=19  structural identities PASS
+3640  p=181  q=19  structural identities PASS
+4216  p=61  q=67  structural identities PASS
+4648  p=13  q=331  structural identities PASS
+4840  p=109  q=43  structural identities PASS
+5016  p=37  q=131  structural identities PASS
+5096  p=181  q=27  structural identities PASS
+5560  p=277  q=19  structural identities PASS
+6232  p=37  q=163  structural identities PASS
+6952  p=157  q=43  structural identities PASS
+7336  p=13  q=523  structural identities PASS
+7672  p=13  q=547  structural identities PASS
+7784  p=277  q=27  structural identities PASS
+7960  p=397  q=19  structural identities PASS
+9272  p=37  q=243  structural identities PASS
+9688  p=13  q=691  structural identities PASS
+9800  p=349  q=27  structural identities PASS
+Order 24: sign, skew and Gram PASS; principal inclusion 24 in 504 PASS
+Pender half-blocks: q=3, pairwise amicable in 2 of 4 choices
+Pender half-blocks: q=7, pairwise amicable in 0 of 16 choices
+Pender half-blocks: q=19, pairwise amicable in 0 of 1024 choices

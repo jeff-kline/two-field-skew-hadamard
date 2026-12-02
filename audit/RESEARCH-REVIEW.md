@@ -1,0 +1,9 @@
+# Research review preceding the manuscript
+
+On December 1, 2026 a separate AI examination reconstructed the field construction and checked the proof of the more general power-of-two character theorem from which the quartic case follows. Testing all admissible inner fields uncovered fourteen improvements missed by an earlier enumeration that kept only the smallest possible inner field. The examiner built all fourteen matrices and recorded successful sign, skew and full Gram tests for each. The external run transcript is preserved alongside this record. Its source scripts belong to the earlier research workspace. In its notation, q1 is the outer field size p and a=2 selects the quartic character. The release package includes its own full replay at order 3480. [Recorded full-matrix checks](full-gram.txt)
+
+A second implementation in PARI/GP checks the quartic identities directly. Its small matrix and extension control use the specific signed permutations printed in the note. The formulas allow different but valid choices of generators and signed permutations, so the two implementations test the same existence statements without requiring bitwise equality between their large outputs. [Reproduction instructions](../VERIFICATION.md)
+
+The literature review identified Pender's Proposition 6.3 as an essential comparison. The manuscript now states its hypotheses, excludes the specified explicit case arithmetically and leaves historical priority open. The working review also found three examples outside Cati and Pasechnik's odd-part range. They appear with asterisks in Table 1. [Prior work](PRIOR-ART.md)
+
+These checks predate the assembled manuscript. The assembled release subsequently received a separate audit. Independent human expert review remains outstanding. [Release audit](LEDGER.md)

@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the paper and identify the version used."
+title: "Skew Hadamard matrices of order (p+1)(q+1)"
+type: software
+version: "0.1.0"
+repository-code: "https://github.com/jeff-kline/two-field-skew-hadamard"
+authors:
+  - family-names: Kline
+    given-names: Jeffery
+license: GPL-3.0-only
+keywords:
+  - skew Hadamard matrices
+  - Paley matrices
+  - multiplicative characters
+  - finite fields
