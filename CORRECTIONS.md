@@ -18,6 +18,8 @@ Version 0.3.0 adds Theorem 4, which replaces the quartic character by a characte
 
 Version 0.3.0 was admitted December 9, 2026 (UTC). The living paper and citation metadata identify its verified [version DOI](https://doi.org/10.5281/zenodo.25022144).
 
-## Version 0.4.0 (candidate, 2026-12-09)
+## Version 0.4.0 (2026-12-09)
 
 Version 0.4.0 adds three instances of Theorem 4: orders $64576=2^6\cdot1009$, $344320=2^8\cdot1345$ and $101440=2^6\cdot1585$, below the entries $2^{23}$, $2^{17}$ and $2^7$ of Table 6 in the survey arXiv:2612.12658. It credits Berman (1978) for generalized conference matrices over $d$-th roots of unity, read after version 0.3.0. No theorem, proof, order or certificate of version 0.3.0 changed. [Version 0.4.0 prior-work record](audit/PRIOR-ART-v0.4.0.md)
+
+Version 0.4.0 was admitted December 9, 2026 (UTC). The living paper and citation metadata identify its verified [version DOI](https://doi.org/10.5281/zenodo.25022811).

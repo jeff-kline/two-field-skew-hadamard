@@ -1,16 +1,22 @@
 # Release record
 
-Current verdict: ADMITTED for version 0.3.0. Version 0.4.0 is a release candidate and is not yet admitted.
+Current verdict: ADMITTED
 
-## Version 0.4.0 candidate (2026-12-09)
+## Version 0.4.0
+
+Verdict: ADMITTED
+
+Version 0.4.0 was archived and admitted on December 9, 2026 (UTC) under Kline’s [research standard](https://jeff-kline.github.io/posts/research-program/index.html). Independent expert peer review remains outstanding. [Version DOI](https://doi.org/10.5281/zenodo.25022811) · [All versions](https://doi.org/10.5281/zenodo.24735228) · [GitHub release](https://github.com/jeff-kline/two-field-skew-hadamard/releases/tag/v0.4.0)
 
 Version 0.4.0 adds the odd parts 1009, 1345 and 1585 as instances of Theorem 4 and credits Berman (1978). The author approved the new abstract sentence and paragraphs on 2026-12-09.
 
 | Gate | Status | Evidence |
 |---|---|---|
 | P1, prior work | PASS for the bounded comparison | Fresh clones of the Russo–Vincent and Kumar repositories, hadamards.com, the survey's Tables 6 and 7, recent arXiv and Hexagon listings show no skew Hadamard matrix with odd part 1009, 1345 or 1585 at the new exponents or below. GitHub code search failed its positive controls and is recorded as not performed. Berman 1978 and Craigen 1995 were read in full. [Prior work](audit/PRIOR-ART-v0.4.0.md) |
-| A1, claims and evidence | PASS, pending the candidate audit | The three parameter sets were rechecked by exact arithmetic; the abstract, Section 5, README and CORRECTIONS.md state the same values. No theorem or proof changed. |
-| R1, reproduction | PASS, pending tag and archive | `make verify` reproduces the recorded transcript; the PDF hash is in [VERIFICATION.md](VERIFICATION.md). |
+| A1, claims and evidence | PASS | The three parameter sets were rechecked by exact arithmetic; the abstract, Section 5, README and CORRECTIONS.md state the same values. No theorem or proof changed. |
+| R1, reproduction and archive | PASS | `make verify` reproduces the recorded transcript. A clean extraction rebuilt the PDF. Zenodo archived the exact GitHub tag archive byte for byte. [Archive verification](VERIFICATION.md#archive-verification-for-version-040) |
+
+The [v0.4.0 tag](https://github.com/jeff-kline/two-field-skew-hadamard/tree/v0.4.0) fixes [commit 1340998](https://github.com/jeff-kline/two-field-skew-hadamard/commit/134099891ee0d7fc20f960b57865243c7a574bdb).
 
 ## Version 0.3.0
 

@@ -3,6 +3,8 @@ message: "Please cite the paper and identify the version used."
 title: "Real skew Hadamard matrices from conference matrices over roots of unity"
 type: software
 version: "0.4.0"
+date-released: 2026-12-09
+doi: "10.5281/zenodo.25022811"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24735228"

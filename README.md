@@ -2,9 +2,9 @@
 
 Jeffery Kline
 
-**Status: version 0.4.0 candidate.** It adds three odd parts from Theorem 4 and credits Berman. Version 0.3.0 was admitted December 9, 2026 (UTC). [Version 0.3.0 release](https://github.com/jeff-kline/two-field-skew-hadamard/releases/tag/v0.3.0) · [Version 0.3.0 DOI](https://doi.org/10.5281/zenodo.25022144) · [All versions](https://doi.org/10.5281/zenodo.24735228) · [Release record](ADMISSION.md)
+**Status: version 0.4.0 admitted December 9, 2026 (UTC).** [Tag v0.4.0](https://github.com/jeff-kline/two-field-skew-hadamard/tree/v0.4.0) · [Version DOI](https://doi.org/10.5281/zenodo.25022811) · [All versions](https://doi.org/10.5281/zenodo.24735228) · [Release record](ADMISSION.md)
 
-Admission records the checks completed under Kline’s [research standard](https://jeff-kline.github.io/posts/research-program/index.html). Independent expert peer review remains outstanding. [Paper](paper/main.pdf) · [TeX source](paper/main.tex)
+Admission records the checks completed under Kline’s [research standard](https://jeff-kline.github.io/posts/research-program/index.html). Independent expert peer review remains outstanding. [Paper](paper/main.pdf) · [TeX source](paper/main.tex) · [Previous release](https://doi.org/10.5281/zenodo.25022144)
 
 For twenty odd integers $v$, Cati and Pasechnik list $16v$ as the smallest known order of the form $2^t v$ for a skew Hadamard matrix. We construct real skew Hadamard matrices of order $8v$ in all twenty cases, beginning at order 2440. A skew-symmetric quaternary conference matrix of order $n$ gives a real skew Hadamard matrix of order $n(q+1)$ for every prime power $q\equiv3\pmod4$. Quartic characters give fourteen of the twenty orders, and three explicit conference matrices of orders 10, 26 and 46 give the other six. More generally, if $q_1$ and $q$ are prime powers and $2^a$ exactly divides $q_1-1$ and divides $q+1$ for some $a\ge2$, there is a real skew Hadamard matrix of order $(q_1+1)(q+1)$. This lowers the recorded power of two for odd part 577 from $2^{29}$ to $2^8$, and for odd parts 1009, 1345 and 1585 from $2^{23}$, $2^{17}$ and $2^7$ to $2^6$, $2^8$ and $2^6$. We build and check a matrix of order $19912=2^3\cdot2489$; a classical product gives order $2^4\cdot2489$. We also obtain order $2^5\cdot851$, one power of two below the recorded $2^6$.
 
@@ -44,6 +44,6 @@ Jeffery Kline directed the work and used AI in deriving, checking and writing it
 
 ## Citation
 
-Jeffery Kline, *Real skew Hadamard matrices from conference matrices over roots of unity*, version 0.4.0. [Citation metadata](CITATION.cff)
+Jeffery Kline, *Real skew Hadamard matrices from conference matrices over roots of unity*, version 0.4.0, [doi:10.5281/zenodo.25022811](https://doi.org/10.5281/zenodo.25022811). [Citation metadata](CITATION.cff)
 
 The paper and code are available under GPL-3.0-only. [License](LICENSE) · [Corrections and versions](CORRECTIONS.md)
