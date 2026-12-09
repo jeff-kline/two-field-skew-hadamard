@@ -16,6 +16,10 @@ The GP program generates the three real Paley blocks at each of the six field si
 
 Run `make paper` to rebuild [the PDF](paper/main.pdf) using pdfLaTeX, with geometry, amsmath, amssymb, amsthm, booktabs and hyperref. The build uses two passes and a fixed timestamp. The supplied PDF was built with pdfTeX 1.40.22 from TeX Live 2021.
 
+## Version 0.4.0 candidate replay
+
+Version 0.4.0 changes the paper and the records only; no checker, seed or expected transcript changed. On December 9, 2026 `make verify` reproduced the recorded transcript. The three new orders, 64576, 344320 and 101440, follow from Theorem 4 and were not built; their parameters were checked by exact arithmetic. `make paper` builds the six-page reading copy deterministically with SHA-256 `29b25f22bf3e32d7fe6965ff0968fa180136f79bfed001cb09e3138a810d5c37`. The version 0.3.0 replay below still applies to `make verify-full`.
+
 ## Version 0.3.0 candidate replay
 
 Version 0.3.0 adds one seed file, [seed-38.txt](evidence/seed-38.txt), the order-38 matrix $U$ of Theorem 2 for the field of 37 elements, and its generator [gen-seed-38.gp](evidence/gen-seed-38.gp). `make verify-full` first regenerates the seed and compares it byte for byte ("Order-38 seed regenerated from the quartic character of F_37: MATCH"), then builds order $19912=38\cdot524$ with the Paley blocks for $q=523$ and checks 396,487,744 sign and skew entries and 198,253,828 Gram entries. On December 9, 2026 `make verify` and `make verify-full` reproduced the recorded transcripts with one core at low priority; the full run took about 70 CPU-seconds. Orders 147712 (odd part 577) and 27232 (odd part 851) follow from Theorems 4 and 1 and were not built. `make paper` builds the six-page reading copy deterministically with SHA-256 `2cef0cabfe6df6240881faa71261cc797245597bd622c854d26d52e680fd3acb`.
