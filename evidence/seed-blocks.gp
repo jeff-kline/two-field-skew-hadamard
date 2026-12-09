@@ -1,7 +1,7 @@
 read("evidence/paley.gp");
 
 exportblocks() = {
-  my(fields = [243,523,211,131,691,163]);
+  my(fields = [243,523,211,131,691,163,523]);
   for(i=1,#fields,
     my(q=fields[i], blocks=inner(q,1), m=q+1);
     print(q);

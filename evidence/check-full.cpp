@@ -247,6 +247,7 @@ int main() {
         verify_seed_order(input, 46, 131);
         verify_seed_order(input, 10, 691);
         verify_seed_order(input, 46, 163);
+        verify_seed_order(input, 38, 523);
         std::string extra;
         if (input >> extra) throw std::runtime_error("unexpected trailing block data");
     } catch (const std::exception& error) {

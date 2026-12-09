@@ -1,6 +1,20 @@
 # Release record
 
-Current verdict: ADMITTED
+Current verdict: ADMITTED for version 0.2.0. Version 0.3.0 is a release candidate and is not yet admitted.
+
+## Version 0.3.0 candidate (2026-12-09)
+
+Version 0.3.0 adds Theorem 4 (conference matrices over $2^a$-th roots of unity) and the odd parts 577, 2489 and 851. The author approved the abstract on 2026-12-09.
+
+| Gate | Status | Evidence |
+|---|---|---|
+| P1, prior work | PASS for the bounded comparison | Ionin and Kharaghani 2003 and Seberry and Whiteman 1988 were read in full: the first supplies the exterior array (credited), the second contains no skew construction of this form. Repository, preprint-server and survey searches found no earlier statement of Theorem 4 or of the three exponents. Craigen's weaving papers and Berman's papers were not read in full; the author accepted this residual. [Prior work](audit/PRIOR-ART-v0.3.0.md) |
+| A1, claims and evidence | PASS, pending the candidate audit | A process-separated AI review verified the proof of Theorem 4 on 2026-12-01, with exact full-matrix checks at three instances. The abstract, introduction, Section 5, README and CORRECTIONS.md state the same results and credits. |
+| R1, reproduction | PASS, pending tag and archive | `make verify` and `make verify-full` reproduce the recorded transcripts, including order 19912; the PDF hash is in [VERIFICATION.md](VERIFICATION.md). |
+
+## Version 0.2.0
+
+Verdict: ADMITTED
 
 Version 0.2.0 was archived and admitted on December 2, 2026 (UTC) under Kline’s [research standard](https://jeff-kline.github.io/posts/research-program/index.html). Independent expert peer review remains outstanding. [Version DOI](https://doi.org/10.5281/zenodo.24750060) · [All versions](https://doi.org/10.5281/zenodo.24735228) · [GitHub release](https://github.com/jeff-kline/two-field-skew-hadamard/releases/tag/v0.2.0)
 

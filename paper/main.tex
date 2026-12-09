@@ -4,19 +4,22 @@
 \usepackage[hidelinks]{hyperref}
 \input{glyphtounicode}
 \pdfgentounicode=1
-\hypersetup{pdftitle={Real skew Hadamard matrices from quaternary conference matrices},pdfauthor={Jeffery Kline}}
+\hypersetup{pdftitle={Real skew Hadamard matrices from conference matrices over roots of unity},pdfauthor={Jeffery Kline}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\F}{\mathbb F}
 \newcommand{\tr}{^{\mathsf T}}
 \newcommand{\norm}{\mathrm{N}}
-\title{Real skew Hadamard matrices\\from quaternary conference matrices}
+% Barred D for the name Đoković (OT1 Computer Modern has no Đ glyph).
+\newcommand{\Dbar}{\leavevmode\rlap{\kern-0.07em\raise0.62ex\hbox{\vrule height 0.085ex depth 0pt width 0.36em}}D}
+\newcommand{\Djokovic}{\Dbar okovi\'c}
+\title{Real skew Hadamard matrices from\\conference matrices over roots of unity}
 \author{Jeffery Kline}
-\date{December 2, 2026\\[3pt]\small Version 0.2.0, \href{https://doi.org/10.5281/zenodo.24750060}{doi:10.5281/zenodo.24750060}}
+\date{December 9, 2026\\[3pt]\small Version 0.3.0}
 \begin{document}
 \maketitle
 \begin{abstract}
-For twenty odd integers $v$, Cati and Pasechnik list $16v$ as the smallest known order of the form $2^t v$ for a skew Hadamard matrix. We construct real skew Hadamard matrices of order $8v$ in all twenty cases, beginning at order 2440. A skew-symmetric quaternary conference matrix of order $n$ gives a real skew Hadamard matrix of order $n(q+1)$ for every prime power $q\equiv3\pmod4$. Quartic characters give fourteen of the twenty orders. Three explicit conference matrices of orders 10, 26 and 46 give the other six.
+For twenty odd integers $v$, Cati and Pasechnik list $16v$ as the smallest known order of the form $2^t v$ for a skew Hadamard matrix. We construct real skew Hadamard matrices of order $8v$ in all twenty cases, beginning at order 2440. A skew-symmetric quaternary conference matrix of order $n$ gives a real skew Hadamard matrix of order $n(q+1)$ for every prime power $q\equiv3\pmod4$. Quartic characters give fourteen of the twenty orders, and three explicit conference matrices of orders 10, 26 and 46 give the other six. More generally, if $q_1$ and $q$ are prime powers and $2^a$ exactly divides $q_1-1$ and divides $q+1$ for some $a\ge2$, there is a real skew Hadamard matrix of order $(q_1+1)(q+1)$. This lowers the recorded power of two for odd part 577 from $2^{29}$ to $2^8$. We build and check a matrix of order $19912=2^3\cdot2489$; a classical product gives order $2^4\cdot2489$. We also obtain order $2^5\cdot851$, one power of two below the recorded $2^6$.
 \end{abstract}
 
 \section{Skew Hadamard orders below 10,000}
@@ -36,7 +39,13 @@ additional improvements using three explicit conference matrices.
 In all twenty cases the construction lowers the recorded exponent from four
 to three. Existence at $4v$ is a separate question.
 
-\begin{table}[h]
+Section~\ref{sec:roots} replaces the quartic character by a character of
+order $2^a$. Theorem~\ref{th:roots} gives real skew Hadamard matrices of
+order $(q_1+1)(q+1)$ whenever $2^a$ exactly divides $q_1-1$ and divides
+$q+1$; Theorem~\ref{th:product} is the case $a=2$. Section~\ref{sec:three}
+applies these results at three further odd parts: 577, 2489 and 851.
+
+\begin{table}[ht]
 \centering
 \begin{tabular}{rrrr@{\qquad\qquad}rrrr}
 \toprule
@@ -185,12 +194,88 @@ indices $K\cup\{\infty\}$ in~\eqref{eq:matrix} recovers the original matrix.
 Iteration gives the inclusions.
 \end{proof}
 
+\section{Conference matrices over \texorpdfstring{$2^a$}{2\textasciicircum a}-th roots of unity}\label{sec:roots}
+
+\begin{theorem}\label{th:roots}
+Let $a\ge2$, and let $q_1$ and $q$ be prime powers such that $2^a$ exactly
+divides $q_1-1$ and $2^a$ divides $q+1$. There is a real skew Hadamard
+matrix of order $(q_1+1)(q+1)$.
+\end{theorem}
+\begin{proof}
+Let $d=2^a$, and let $\chi$ be a character of order $d$ on
+$\F_{q_1}^\times$ with $\chi(0)=0$. Define $U$ on $\F_{q_1}\cup\{\infty\}$
+as in the proof of Theorem~\ref{th:product}, with this $\chi$. Since
+$(q_1-1)/d$ is odd, $\chi(-1)=-1$, so $U\tr=-U$, and the same correlation
+argument gives $UU^*=q_1I$. Fix a primitive $d$th root of unity $\zeta$
+and write $U_{xy}=\zeta^{e_{xy}}$ for $x\ne y$. Then
+$e_{yx}\equiv e_{xy}+d/2\pmod d$.
+
+Keep $A=I+N$ and $\rho$ from the proof of Theorem~\ref{th:product}, and
+identify $\F_{q^2}$ with $\F_q^2$. Multiplication by an element of $\F_{q^2}$ has determinant equal to its
+norm. The elements of norm one and these elements form a cyclic group of order $q+1$
+that contains $-1$. Choose $g$ in this group of order $d$, so that
+$g^{d/2}=-I$. The Frobenius map $f\colon z\mapsto z^q$ is $\F_q$-linear,
+with $f^2=I$ and $\det f=-1$. Put $c=\rho(g)$ and $R_0=\rho(f)$. Since
+$4$ divides $q+1$, $q\equiv3\pmod4$ and $\eta(-1)=-1$. Hence
+$cNc\tr=N$, $c^{d/2}=\rho(-I)=-I$ and $R_0NR_0\tr=-N$. Since $g$ has norm
+one, $fgf=g^q=g^{-1}$, so $R_0cR_0=c^{-1}$. A signed permutation matrix
+with square $I$ is symmetric, so $R_0$ is symmetric. Since $c$ is a
+signed permutation matrix, $c\tr=c^{-1}$.
+
+For $x\ne y$ let $w_{xy}=c^{e_{xy}}R_0$, and let $W$ have these
+off-diagonal blocks and zero diagonal blocks. Each $w_{xy}$ is symmetric,
+since $(c^eR_0)\tr=R_0c^{-e}=c^eR_0$, and $w_{yx}=c^{d/2}w_{xy}=-w_{xy}$.
+Hence $W\tr=-W$. The $(x,z)$ block of $WW\tr$ is
+$\sum_y w_{xy}w_{zy}\tr=\sum_y c^{e_{xy}-e_{zy}}$, the sum over $y$ distinct
+from $x$ and $z$. The minimal polynomial of $\zeta$ is $t^{d/2}+1$ and
+$c^{d/2}=-I$, so the map $\zeta\mapsto c$ extends to a ring homomorphism from $\mathbb Z[\zeta]$, and it sends the
+$(x,z)$ entry of $UU^*$ to this block. Hence $WW\tr=q_1I$.
+
+Each $w_{xy}$ conjugates $N$ to $-N$, so $w_{xy}A=A\tr w_{xy}$. Set
+$H=(I+W)(I\otimes A)$. Its diagonal blocks are $A$ and its other blocks are
+signed row permutations $w_{xy}A$ of $A$, so every entry is a sign. Since
+$W(I\otimes A)=(I\otimes A\tr)W$, we get
+$H\tr=I\otimes A\tr-W(I\otimes A)$ and $H+H\tr=2I$. Finally
+$HH\tr=(q+1)(I+W)(I-W)=(q_1+1)(q+1)I$.
+\end{proof}
+
+For $a=2$, take the basis $1,i$ of $\F_{q^2}=\F_q(i)$: then $g=i$ is the
+matrix $\left[\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right]$, $f$ is
+$\left[\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\right]$, and the proof
+is that of Theorem~\ref{th:product}.
+
+\section{Three further odd parts}\label{sec:three}
+
+\paragraph{Odd part 577.} Take $q_1=1153$ and $q=127$ in
+Theorem~\ref{th:roots}. Here $1152=2^7\cdot9$ and $128=2^7$, so $a=7$, and
+the order is $1154\cdot128=147712=2^8\cdot577$. Cati and Pasechnik's
+Table~5 lists $577(29)$. We did not build this matrix; the proof covers it.
+
+\paragraph{Odd part 2489.} Theorem~\ref{th:product} with $p=37$ and
+$q=523$ gives order $38\cdot524=19912=2^3\cdot2489$. The verifier builds
+this matrix and checks it in full. Williamson's product~\cite[Theorem~9]{CP}
+with $q=523$, applied to Szekeres's skew Hadamard matrix of order
+$2(37+1)=76$~\cite{Szekeres}, gives a skew Hadamard matrix of order
+$76\cdot524=39824=2^4\cdot2489$. Theorem~\ref{th:product} with the same
+primes gives half that order.
+
+\paragraph{Odd part 851.} The odd-powers paper~\cite{oddpowers} gives a
+skew-symmetric quaternary conference matrix of order 74, built from a
+cyclic quadruple of \Djokovic{} and Kotsireas~\cite{DK}. With $q=367$,
+Theorem~\ref{th:general} gives order $74\cdot368=27232=2^5\cdot851$.
+Table~5 lists $851(6)$. The order follows from these two published results;
+we did not find it stated elsewhere, and we did not build the matrix.
+
 \section{Comparison with earlier constructions}
 
 The character matrix $U$ belongs to the complex conference construction
-of Et-Taoui~\cite{ET}. Skew balanced generalized weighing matrices over
-cyclic groups also supply this exterior array at the required parameters
-\cite{IK}. Kharaghani and Suda~\cite[Sec.~3]{KS} use reflected group elements
+of Et-Taoui~\cite{ET}. Ionin and Kharaghani~\cite[Theorem~3.4, with their
+$d=1$]{IK} give a skew balanced generalized weighing matrix with parameters
+$(q_1+1,q_1,q_1-1)$ over a cyclic group of order $n$ whenever $(q_1-1)/n$
+is odd. With $n=2^a$ this is the exterior array $U$ of
+Theorem~\ref{th:roots}; they use it to build doubly regular asymmetric
+digraphs, and we did not find it combined with Paley blocks over a second
+field. Kharaghani and Suda~\cite[Sec.~3]{KS} use reflected group elements
 in the off-diagonal blocks of a digraph construction. Their blocks involve
 a singular matrix, and the diagonal blocks are zero. The cancellation
 of exponent differences is common to both arguments.
@@ -231,8 +316,8 @@ $3480=174\cdot20$ uses Pender's array with Paley blocks satisfying the
 whole-block identities. Other inputs to Theorem~6.1 may reach the same order.
 For the fourteen unmarked orders of Table~\ref{tab:orders} the verifier excludes the dimension-one
 case of Proposition~6.3(iv) with exterior field size $5$ modulo $8$.
-Historical priority for this Paley specialization and for the extension
-to arbitrary quaternary seeds remains open. Seberry's construction
+Historical priority for this Paley specialization, for the extension
+to arbitrary quaternary seeds and for Theorem~\ref{th:roots} remains open. Seberry's construction
 \cite[Theorem~7]{Seberry} uses an orthogonal design of order $ab$ and type
 $(1,a,ab-a-1)$ and amicable designs of order $b$ to obtain skew order
 $ab(b-1)$. Theorem~\ref{th:general} instead takes a specified conference
@@ -245,7 +330,8 @@ and the principal inclusion of order 24 in order 504. The C++ verifier checks
 the three conference matrices and uses the Paley blocks to build every matrix
 in Table~\ref{tab:seeds}. It checks every sign, the skew identity entry by entry,
 and the inner product of every pair of rows. It also repeats the full checks at
-orders 24 and 3480.
+orders 24 and 3480, and builds and checks order 19912 from the order-38
+matrix $U$ of Theorem~\ref{th:product} with $p=37$.
 
 \paragraph{Role of AI.}
 AI assisted the derivations, the computer verification, the literature
@@ -255,7 +341,7 @@ review remains outstanding. The release repository records the sources,
 the reviews and their dispositions.
 
 \small\raggedright
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{previous} J.~Kline, \emph{Skew Hadamard matrices of order
 $(p+1)(q+1)$}, version 0.1.0 (2026),
 \href{https://doi.org/10.5281/zenodo.24735229}{doi:10.5281/zenodo.24735229}.
@@ -279,6 +365,15 @@ association schemes}, \href{https://arxiv.org/abs/2004.00510v2}{arXiv:2004.00510
 (2020), Sec.~3.
 \bibitem{Paley} R.~E.~A.~C.~Paley, \emph{On orthogonal matrices},
 J.~Math.\ Phys.\ \textbf{12} (1933), 311--320.
+\bibitem{oddpowers} J.~Kline, \emph{Odd powers of skew-symmetric quaternary
+conference matrices}, version 0.1.1 (2026),
+\href{https://doi.org/10.5281/zenodo.25020455}{doi:10.5281/zenodo.25020455}.
+\bibitem{DK} D.~\v{Z}.~\Djokovic{} and I.~S.~Kotsireas,
+\href{https://doi.org/10.1007/s11786-018-0381-1}{\emph{Goethals--Seidel difference
+families with symmetric or skew base blocks}}, Math.\ Comput.\ Sci.\
+\textbf{12} (2018), 373--388, Sections 7.4--7.6.
+\bibitem{Szekeres} G.~Szekeres, \emph{Tournaments and Hadamard matrices},
+Enseign.\ Math.\ (2) \textbf{15} (1969), 269--278.
 \bibitem{Pender} T.~Pender, \emph{Balanced Group Matrices: Theory and
 Applications}, \href{https://www.ulethbridge.ca/sites/default/files/2020/12/pender_thesis.pdf}{University of Lethbridge} (2020), Sec.~6.1.
 \end{thebibliography}

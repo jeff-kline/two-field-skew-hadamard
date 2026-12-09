@@ -1,10 +1,8 @@
 cff-version: 1.2.0
 message: "Please cite the paper and identify the version used."
-title: "Real skew Hadamard matrices from quaternary conference matrices"
+title: "Real skew Hadamard matrices from conference matrices over roots of unity"
 type: software
-version: "0.2.0"
-date-released: 2026-12-02
-doi: "10.5281/zenodo.24750060"
+version: "0.3.0"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24735228"
