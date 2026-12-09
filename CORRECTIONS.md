@@ -12,6 +12,8 @@ Version 0.2.0 extends the first construction to explicit quaternary conference m
 
 Version 0.2.0 was admitted December 2, 2026 (UTC). The living paper and citation metadata identify its verified [version DOI](https://doi.org/10.5281/zenodo.24750060).
 
-## Version 0.3.0 (candidate, 2026-12-09)
+## Version 0.3.0 (2026-12-09)
 
 Version 0.3.0 adds Theorem 4, which replaces the quartic character by a character of order $2^a$ and gives real skew Hadamard matrices of order $(q_1+1)(q+1)$ whenever $2^a$ exactly divides $q_1-1$ and divides $q+1$. Section 5 applies it at odd part 577 (exponent 29 lowered to 8) and states two instances of the released theorems: order $19912=2^3\cdot2489$, now built and checked by `make verify-full`, and order $27232=2^5\cdot851$ from the order-74 matrix of the odd-powers paper. The title changes from *Real skew Hadamard matrices from quaternary conference matrices* to *Real skew Hadamard matrices from conference matrices over roots of unity*; the all-versions DOI keeps the versions together. No theorem, proof, order or certificate of version 0.2.0 changed. [Version 0.3.0 prior-work record](audit/PRIOR-ART-v0.3.0.md)
+
+Version 0.3.0 was admitted December 9, 2026 (UTC). The living paper and citation metadata identify its verified [version DOI](https://doi.org/10.5281/zenodo.25022144).

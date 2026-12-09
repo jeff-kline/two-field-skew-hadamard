@@ -30,6 +30,12 @@ The December 1 release audit used GNU Make 3.81, PARI/GP 2.17.4, Apple clang 21.
 
 The release manifest gives SHA-256 digests for the paper, both checkers and the other files. Run `shasum -a 256 -c MANIFEST.sha256` in an extracted candidate to verify them. [Manifest](MANIFEST.sha256)
 
+## Archive verification for version 0.3.0
+
+Zenodo identifies Jeffery Kline, v0.3.0, the December 9, 2026 publication date, software resource type, GPL-3.0 license and tagged GitHub repository. The [version DOI](https://doi.org/10.5281/zenodo.25022144) resolves to the public record. The Zenodo ZIP matched two downloads of the GitHub tag archive byte for byte. Its size is 290,527 bytes, its MD5 matches Zenodo's checksum, and its SHA-256 is 1d2fd972043aac7b17345a199c827e17f6533db25f3a99a0fc082a06dacf2600. Two runs of `git archive v0.3.0` agree with each other (SHA-256 9206ed4e96b3de916bcd42a4921fa25437c6c6835191dca93d0ab204fc198dad); that file is a secondary check and is not the archived file.
+
+The living PDF includes the version DOI in the title block. Its SHA-256 is 717eb13d51ddecf475c9754cdd033fb99963c834415e0b2719a66bcc770b89e7. The hash of the tagged PDF appears in the candidate replay above.
+
 ## Archive verification for version 0.2.0
 
 Zenodo identifies Jeffery Kline, v0.2.0, the December 2, 2026 publication date, software resource type, GPL-3.0 license and tagged GitHub repository. The version DOI resolves to the public record. The Zenodo ZIP matched two downloads of the GitHub tag archive byte for byte. Its size is 250,337 bytes, its SHA-256 is 46f6867b26a325166a3e1bc5454006f615bb019ce73e55f265b4ce2fb9a0b4d8 and its provider MD5 is bb53e5d39bba3b603ddc0f0c13adf2fe. All 23 manifest entries verified. Two local git archive builds separately reproduced SHA-256 71da88f46e165a19714f1d690c2de1d5b350595ab17875f4f8ffed632f3157ea. [Zenodo record](https://doi.org/10.5281/zenodo.24750060)
